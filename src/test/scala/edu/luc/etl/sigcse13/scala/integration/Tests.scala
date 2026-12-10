@@ -1,22 +1,19 @@
 package edu.luc.etl.sigcse13.scala.integration
 
-import org.junit.Test
-import org.junit.Assert.*
 import Integration.*
 import Fixtures.*
 
-/**
-  * Simple JUnit-based tests.
+/** Checks that each integration strategy approximates the same integral.
   */
-class Tests:
+class Tests extends munit.FunSuite:
 
-  @Test def testSequential(): Unit =
-    assertEquals(333.3, integrateSequential(0, 10, 1000, sqr), 0.1)
+  test("testSequential"):
+    assertEqualsDouble(integrateSequential(0, 10, 1000, sqr), 333.3, 0.1)
 
-  @Test def testParallel(): Unit =
-    assertEquals(333.3, integrateParallel(0, 10, 1000, sqr), 0.1)
+  test("testParallel"):
+    assertEqualsDouble(integrateParallel(0, 10, 1000, sqr), 333.3, 0.1)
 
-  @Test def testParallelGranular(): Unit =
-    assertEquals(333.3, integrateParallelGranular(10)(0, 10, 1000, sqr), 0.1)
+  test("testParallelGranular"):
+    assertEqualsDouble(integrateParallelGranular(10)(0, 10, 1000, sqr), 333.3, 0.1)
 
 end Tests
